@@ -17,3 +17,4 @@
 "php bin/console doctrine:schema:validate je verifie la relation entre le table et ça donne erreur db schema not sync"
 "J'ai manuellement changée le moteur de les tables en InnoDB pour permettre la liaison entre le table"
 "php bin/console doctrine:schema:validate -> mapping ok , db schema ok, je continue"
+"php bin/console make:controller HomeController"
