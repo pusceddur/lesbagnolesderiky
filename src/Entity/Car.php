@@ -11,6 +11,10 @@ use App\Enum\Transmission;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
+/**
+ * The setters used by CarType accept null: an empty form field is bound as null and then
+ * rejected by the NotNull/NotBlank constraints with a message, instead of a TypeError (500).
+ */
 #[ORM\Entity(repositoryClass: CarRepository::class)]
 class Car
 {
@@ -86,7 +90,9 @@ class Car
     /**
      * @var Collection<int, CarImage>
      */
-    #[ORM\OneToMany(targetEntity: CarImage::class, mappedBy: 'car', cascade: ['persist'])]
+    // orphanRemoval: an image taken out of the collection (removeImage) is deleted from the DB;
+    // cascade remove: deleting the car deletes its image rows too.
+    #[ORM\OneToMany(targetEntity: CarImage::class, mappedBy: 'car', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $images;
 
     public function __construct()
@@ -104,7 +110,7 @@ class Car
         return $this->brand;
     }
 
-    public function setBrand(string $brand): static
+    public function setBrand(?string $brand): static
     {
         $this->brand = $brand;
 
@@ -116,7 +122,7 @@ class Car
         return $this->model;
     }
 
-    public function setModel(string $model): static
+    public function setModel(?string $model): static
     {
         $this->model = $model;
 
@@ -128,7 +134,7 @@ class Car
         return $this->kilometers;
     }
 
-    public function setKilometers(int $kilometers): static
+    public function setKilometers(?int $kilometers): static
     {
         $this->kilometers = $kilometers;
 
@@ -140,7 +146,7 @@ class Car
         return $this->price;
     }
 
-    public function setPrice(int $price): static
+    public function setPrice(?int $price): static
     {
         $this->price = $price;
 
@@ -152,7 +158,7 @@ class Car
         return $this->owners;
     }
 
-    public function setOwners(int $owners): static
+    public function setOwners(?int $owners): static
     {
         $this->owners = $owners;
 
@@ -164,7 +170,7 @@ class Car
         return $this->engineSize;
     }
 
-    public function setEngineSize(int $engineSize): static
+    public function setEngineSize(?int $engineSize): static
     {
         $this->engineSize = $engineSize;
 
@@ -176,7 +182,7 @@ class Car
         return $this->power;
     }
 
-    public function setPower(int $power): static
+    public function setPower(?int $power): static
     {
         $this->power = $power;
 
@@ -188,7 +194,7 @@ class Car
         return $this->fuel;
     }
 
-    public function setFuel(Fuel $fuel): static
+    public function setFuel(?Fuel $fuel): static
     {
         $this->fuel = $fuel;
 
@@ -200,7 +206,7 @@ class Car
         return $this->registrationDate;
     }
 
-    public function setRegistrationDate(\DateTime $registrationDate): static
+    public function setRegistrationDate(?\DateTime $registrationDate): static
     {
         $this->registrationDate = $registrationDate;
 
@@ -212,7 +218,7 @@ class Car
         return $this->transmission;
     }
 
-    public function setTransmission(Transmission $transmission): static
+    public function setTransmission(?Transmission $transmission): static
     {
         $this->transmission = $transmission;
 
@@ -224,7 +230,7 @@ class Car
         return $this->description;
     }
 
-    public function setDescription(string $description): static
+    public function setDescription(?string $description): static
     {
         $this->description = $description;
 
@@ -236,7 +242,7 @@ class Car
         return $this->options;
     }
 
-    public function setOptions(string $options): static
+    public function setOptions(?string $options): static
     {
         $this->options = $options;
 

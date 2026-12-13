@@ -126,6 +126,22 @@ final class CarNewControllerTest extends WebTestCase
         self::assertSelectorCount(2, '.car-gallery__thumb');
     }
 
+    public function testEmptyFieldsShowErrorsInsteadOfCrashing(): void
+    {
+        $this->loginAsAdmin();
+        // What a browser ignoring "required" (or a hand-made request) would send.
+        $form = $this->filledForm(array_fill_keys(
+            ['car[brand]', 'car[model]', 'car[registrationDate]', 'car[kilometers]', 'car[price]', 'car[owners]', 'car[engineSize]', 'car[power]', 'car[description]', 'car[options]'],
+            '',
+        ));
+
+        $this->client->submit($form);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('.car-form', 'Cette valeur ne doit pas être vide.');
+        self::assertSame(0, $this->em->getRepository(Car::class)->count([]));
+    }
+
     public function testInvalidSubmissionShowsErrorsAndSavesNothing(): void
     {
         $this->loginAsAdmin();

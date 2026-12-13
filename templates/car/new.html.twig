@@ -9,55 +9,7 @@
 
         <h1>Ajouter une voiture</h1>
 
-        {# form_start adds enctype="multipart/form-data" by itself because the form has file fields #}
-        {{ form_start(form) }}
-
-            {# Form-level errors: upload failure, request over post_max_size… #}
-            {{ form_errors(form) }}
-
-            <fieldset class="car-form__group">
-                <legend>Véhicule</legend>
-                <div class="car-form__fields">
-                    {{ form_row(form.brand) }}
-                    {{ form_row(form.model) }}
-                    {{ form_row(form.registrationDate) }}
-                    {{ form_row(form.kilometers) }}
-                    {{ form_row(form.price) }}
-                    {{ form_row(form.owners) }}
-                </div>
-            </fieldset>
-
-            <fieldset class="car-form__group">
-                <legend>Motorisation</legend>
-                <div class="car-form__fields">
-                    {{ form_row(form.fuel) }}
-                    {{ form_row(form.transmission) }}
-                    {{ form_row(form.engineSize) }}
-                    {{ form_row(form.power) }}
-                </div>
-            </fieldset>
-
-            <fieldset class="car-form__group">
-                <legend>Annonce</legend>
-                {{ form_row(form.description) }}
-                {{ form_row(form.options) }}
-            </fieldset>
-
-            <fieldset class="car-form__group">
-                <legend>Photos</legend>
-                <div class="car-form__fields">
-                    {{ form_row(form.cover) }}
-                    {{ form_row(form.gallery) }}
-                </div>
-            </fieldset>
-
-            <div class="car-form__actions">
-                <button type="submit">Ajouter la voiture</button>
-                <a href="{{ path('app_car') }}">Annuler</a>
-            </div>
-
-        {# form_end also renders the hidden CSRF token field #}
-        {{ form_end(form) }}
+        {{ include('car/_form.html.twig', {submit_label: 'Ajouter la voiture'}) }}
 
     </div>
 {% endblock %}

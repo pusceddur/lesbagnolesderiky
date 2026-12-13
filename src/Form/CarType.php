@@ -3,8 +3,10 @@
 namespace App\Form;
 
 use App\Entity\Car;
+use App\Entity\CarImage;
 use App\Enum\Fuel;
 use App\Enum\Transmission;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
@@ -18,7 +20,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * Form to add a car. Field constraints live on the Car entity; only the
+ * Form to add or edit a car. Field constraints live on the Car entity; only the
  * uploads ("cover", "gallery") are validated here because they are not
  * mapped: the controller turns them into paths after validation.
  */
@@ -94,14 +96,16 @@ class CarType extends AbstractType
                 'attr' => ['rows' => 3],
             ])
             ->add('cover', FileType::class, [
-                'label' => 'Photo de couverture',
-                'help' => 'JPEG, PNG ou WebP, 2 Mo maximum.',
+                'label' => $options['require_cover'] ? 'Photo de couverture' : 'Nouvelle photo de couverture',
+                'help' => $options['require_cover']
+                    ? 'JPEG, PNG ou WebP, 2 Mo maximum.'
+                    : 'Optionnel : laissez vide pour garder la photo actuelle. JPEG, PNG ou WebP, 2 Mo maximum.',
                 'mapped' => false,
+                'required' => $options['require_cover'],
                 'attr' => ['accept' => implode(',', self::IMAGE_MIME_TYPES)],
-                'constraints' => [
-                    new Assert\NotNull(message: 'Ajoutez une photo de couverture.'),
-                    $this->imageConstraint(),
-                ],
+                'constraints' => $options['require_cover']
+                    ? [new Assert\NotNull(message: 'Ajoutez une photo de couverture.'), $this->imageConstraint()]
+                    : [$this->imageConstraint()],
             ])
             ->add('gallery', FileType::class, [
                 'label' => 'Galerie photos',
@@ -117,6 +121,21 @@ class CarType extends AbstractType
             ])
         ;
 
+        // Edit page only: one "Supprimer" checkbox per existing photo (the template shows the thumbnails).
+        if ([] !== $options['removable_images']) {
+            $builder->add('removedImages', EntityType::class, [
+                'label' => 'Photos actuelles',
+                'help' => 'Cochez les photos à supprimer. La photo de couverture ne peut pas être supprimée : remplacez-la d\'abord.',
+                'class' => CarImage::class,
+                'choices' => $options['removable_images'],
+                'choice_label' => static fn (CarImage $image) => $image->getImagePath(),
+                'multiple' => true,
+                'expanded' => true,
+                'mapped' => false,
+                'required' => false,
+            ]);
+        }
+
         // show.html.twig splits options on ", ": normalize whatever the user typed
         // ("GPS,Caméra  ,, Radar" → "GPS, Caméra, Radar").
         $builder->get('options')->addModelTransformer(new CallbackTransformer(
@@ -129,7 +148,13 @@ class CarType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Car::class,
+            // Add page: a cover is mandatory. Edit page: false, the current cover is kept if none is sent.
+            'require_cover' => true,
+            // Edit page: the car's photos that may be deleted (all except the current cover).
+            'removable_images' => [],
         ]);
+        $resolver->setAllowedTypes('require_cover', 'bool');
+        $resolver->setAllowedTypes('removable_images', CarImage::class.'[]');
     }
 
     private function imageConstraint(): Assert\Image

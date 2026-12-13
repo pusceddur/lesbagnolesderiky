@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ car_name }} - Garage Riky{% endblock %}
+
+{% block body %}
+    <div class="car-form">
+
+        <a class="car-detail__back" href="{{ path('app_car_show', {id: car.id}) }}">&larr; Retour à l'annonce</a>
+
+        <h1>Modifier l'annonce {{ car_name }}</h1>
+
+        {{ include('car/_form.html.twig', {submit_label: 'Enregistrer les modifications'}) }}
+
+        {# A separate form: HTML forms cannot be nested. POST + CSRF token unique to this car. #}
+        <section class="car-form__group car-form__danger">
+            <h2>Supprimer l'annonce</h2>
+            <p>La voiture et ses photos seront supprimées définitivement.</p>
+            <form method="post" action="{{ path('app_car_delete', {id: car.id}) }}"
+                  onsubmit="return confirm('Supprimer définitivement l\'annonce {{ car_name|e('js') }} ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete-car-' ~ car.id) }}">
+                <button type="submit">Supprimer l'annonce</button>
+            </form>
+        </section>
+
+    </div>
+{% endblock %}

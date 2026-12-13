@@ -7,6 +7,10 @@
 
         <a class="car-detail__back" href="{{ path('app_car') }}">&larr; Retour au showroom</a>
 
+        {% if is_granted('ROLE_ADMIN') %}
+            <a class="car-detail__edit" href="{{ path('app_car_edit', {id: car.id}) }}">Modifier l'annonce</a>
+        {% endif %}
+
         <header class="car-detail__header">
             <h1>{{ car.brand }} {{ car.model }}</h1>
             <p class="car-detail__price">{{ car.price|number_format(0, ',', ' ') }} €</p>
