@@ -1,8 +1,64 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Voitures - Garage Riky{% endblock %}
 
 {% block body %}
+
     <h1>Notre showroom</h1>
-    <p>Découvrez nos véhicules disponibles.</p>
+    <p>Découvrez notre sélection de véhicules.</p>
+
+    {{ form_start(form, {attr: {class: 'car-filters'}}) }}
+        {{ form_errors(form) }}
+        <div class="car-filters__fields">
+            {{ form_row(form.brand) }}
+            {{ form_row(form.fuel) }}
+            {{ form_row(form.kilometersMax) }}
+            {{ form_row(form.priceMin) }}
+            {{ form_row(form.priceMax) }}
+            {{ form_row(form.sort) }}
+        </div>
+        <div class="car-filters__actions">
+            <button type="submit">Filtrer</button>
+            <a href="{{ path('app_car') }}">Réinitialiser</a>
+        </div>
+    {{ form_end(form) }}
+
+    <p class="car-results-count">
+        {{ cars|length }} véhicule{{ cars|length > 1 ? 's' }} trouvé{{ cars|length > 1 ? 's' }}
+    </p>
+
+    <div class="cars-container">
+
+        {% for car in cars %}
+
+            <article class="car-card">
+
+                <img
+                    src="{{ asset('uploads/cars/' ~ car.coverImage) }}"
+                    alt="{{ car.brand }} {{ car.model }}"
+                >
+
+                <h2>{{ car.brand }} {{ car.model }}</h2>
+
+                <p>{{ car.registrationDate|date('Y') }} · {{ car.fuel.label }} · {{ car.transmission.label }}</p>
+
+                <p>Kilométrage : {{ car.kilometers|number_format(0, ',', ' ') }} km</p>
+
+                <p>Prix : {{ car.price|number_format(0, ',', ' ') }} €</p>
+
+                <a href="{{ path('app_car_show', {'id': car.id}) }}">
+                    Voir le véhicule
+                </a>
+
+            </article>
+
+        {% else %}
+
+            <p>Aucun véhicule ne correspond à vos critères.</p>
+
+        {% endfor %}
+
+    </div>
+
 {% endblock %}

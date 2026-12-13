@@ -20,21 +20,31 @@
         {% endif %}
     </head>
     <body>
-        {% block body %}
-        
-    <header>
-        <nav>
-            <a href="{{ path('app_home') }}">Accueil</a>
-            <a href="{{ path('app_car') }}">Voitures</a>
-            <a href="{{ path('app_connexion') }}">Connexion</a>
-        </nav>
-    </header>
-    <main>
-    </main>
+        <header class="site-header">
+            <nav class="navbar" aria-label="Navigation principale">
+                <a class="navbar__brand" href="{{ path('app_home') }}">Garage Riky</a>
 
-    <footer>
-        <p>&copy; {{ "now"|date("Y") }} Garage Riky</p>
-    </footer>
-        {% endblock %}
+                {% set route = app.current_route|default('') %}
+                <ul class="navbar__links">
+                    <li>
+                        <a href="{{ path('app_home') }}" {% if route == 'app_home' %}aria-current="page"{% endif %}>Accueil</a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_car') }}" {% if route starts with 'app_car' %}aria-current="page"{% endif %}>Voitures</a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_connexion') }}" {% if route == 'app_connexion' %}aria-current="page"{% endif %}>Connexion</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="site-main">
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; {{ "now"|date("Y") }} Garage Riky</p>
+        </footer>
     </body>
 </html>

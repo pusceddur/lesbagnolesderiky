@@ -1,8 +1,89 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Détail voiture - Garage Riky{% endblock %}
+{% block title %}{{ car.brand }} {{ car.model }} - Garage Riky{% endblock %}
 
 {% block body %}
-    <h1>Détail du véhicule</h1>
-    <p>Numéro de voiture : {{ id }}</p>
+    <div class="car-detail">
+
+        <a class="car-detail__back" href="{{ path('app_car') }}">&larr; Retour au showroom</a>
+
+        <header class="car-detail__header">
+            <h1>{{ car.brand }} {{ car.model }}</h1>
+            <p class="car-detail__price">{{ car.price|number_format(0, ',', ' ') }} €</p>
+        </header>
+
+        <div class="car-detail__layout">
+
+            <section class="car-gallery">
+                <img
+                    class="car-gallery__main"
+                    id="car-main-image"
+                    src="{{ asset('uploads/cars/' ~ car.coverImage) }}"
+                    alt="{{ car.brand }} {{ car.model }}"
+                >
+
+                {% if car.images|length > 1 %}
+                    <div class="car-gallery__thumbs">
+                        {% for image in car.images %}
+                            <button type="button" class="car-gallery__thumb" data-src="{{ asset('uploads/cars/' ~ image.imagePath) }}">
+                                <img src="{{ asset('uploads/cars/' ~ image.imagePath) }}" alt="{{ car.brand }} {{ car.model }} - photo {{ loop.index }}" loading="lazy">
+                            </button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </section>
+
+            <section class="car-specs">
+                <h2>Caractéristiques</h2>
+                <dl>
+                    <dt>Mise en circulation</dt>
+                    <dd>{{ car.registrationDate|date('m/Y') }}</dd>
+
+                    <dt>Kilométrage</dt>
+                    <dd>{{ car.kilometers|number_format(0, ',', ' ') }} km</dd>
+
+                    <dt>Carburant</dt>
+                    <dd>{{ car.fuel.label }}</dd>
+
+                    <dt>Boîte de vitesses</dt>
+                    <dd>{{ car.transmission.label }}</dd>
+
+                    <dt>Cylindrée</dt>
+                    <dd>{{ car.engineSize > 0 ? car.engineSize|number_format(0, ',', ' ') ~ ' cm³' : '—' }}</dd>
+
+                    <dt>Puissance</dt>
+                    <dd>{{ car.power }} ch</dd>
+
+                    <dt>Propriétaires</dt>
+                    <dd>{{ car.owners }}</dd>
+                </dl>
+            </section>
+
+        </div>
+
+        <section class="car-detail__section">
+            <h2>Description</h2>
+            <p>{{ car.description }}</p>
+        </section>
+
+        {% if car.options %}
+            <section class="car-detail__section">
+                <h2>Équipements</h2>
+                <ul class="car-options">
+                    {% for option in car.options|split(', ') %}
+                        <li>{{ option }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+    </div>
+
+    <script>
+        document.querySelectorAll('.car-gallery__thumb').forEach((thumb) => {
+            thumb.addEventListener('click', () => {
+                document.getElementById('car-main-image').src = thumb.dataset.src;
+            });
+        });
+    </script>
 {% endblock %}

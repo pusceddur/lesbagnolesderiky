@@ -6,9 +6,9 @@ use App\Repository\CarRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
+use App\Enum\Fuel;
+use App\Enum\Transmission;
 use Doctrine\ORM\Mapping as ORM;
-use Dom\Text;
-use phpDocumentor\Reflection\Types\Integer;
 
 #[ORM\Entity(repositoryClass: CarRepository::class)]
 class Car
@@ -24,29 +24,29 @@ class Car
     #[ORM\Column(length: 255)]
     private ?string $model = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column]
     private ?int $kilometers = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column]
     private ?int $price = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column]
     private ?int $owners = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column]
     private ?int $engineSize = null;
 
     #[ORM\Column]
     private ?int $power = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $fuel = null;
+    #[ORM\Column(length: 30, enumType: Fuel::class)]
+    private ?Fuel $fuel = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $registrationDate = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $transmission = null;
+    #[ORM\Column(length: 30, enumType: Transmission::class)]
+    private ?Transmission $transmission = null;
 
     #[ORM\Column(type: Types::TEXT)]
     private ?string $description = null;
@@ -60,7 +60,7 @@ class Car
     /**
      * @var Collection<int, CarImage>
      */
-    #[ORM\OneToMany(targetEntity: CarImage::class, mappedBy: 'car')]
+    #[ORM\OneToMany(targetEntity: CarImage::class, mappedBy: 'car', cascade: ['persist'])]
     private Collection $images;
 
     public function __construct()
@@ -97,48 +97,48 @@ class Car
         return $this;
     }
 
-    public function getKilometers(): ?string
+    public function getKilometers(): ?int
     {
         return $this->kilometers;
     }
 
-    public function setKilometers(string $kilometers): static
+    public function setKilometers(int $kilometers): static
     {
         $this->kilometers = $kilometers;
 
         return $this;
     }
 
-    public function getPrice(): ?string
+    public function getPrice(): ?int
     {
         return $this->price;
     }
 
-    public function setPrice(string $price): static
+    public function setPrice(int $price): static
     {
         $this->price = $price;
 
         return $this;
     }
 
-    public function getOwners(): ?string
+    public function getOwners(): ?int
     {
         return $this->owners;
     }
 
-    public function setOwners(string $owners): static
+    public function setOwners(int $owners): static
     {
         $this->owners = $owners;
 
         return $this;
     }
 
-    public function getEngineSize(): ?string
+    public function getEngineSize(): ?int
     {
         return $this->engineSize;
     }
 
-    public function setEngineSize(string $engineSize): static
+    public function setEngineSize(int $engineSize): static
     {
         $this->engineSize = $engineSize;
 
@@ -157,12 +157,12 @@ class Car
         return $this;
     }
 
-    public function getFuel(): ?string
+    public function getFuel(): ?Fuel
     {
         return $this->fuel;
     }
 
-    public function setFuel(string $fuel): static
+    public function setFuel(Fuel $fuel): static
     {
         $this->fuel = $fuel;
 
@@ -181,12 +181,12 @@ class Car
         return $this;
     }
 
-    public function getTransmission(): ?string
+    public function getTransmission(): ?Transmission
     {
         return $this->transmission;
     }
 
-    public function setTransmission(string $transmission): static
+    public function setTransmission(Transmission $transmission): static
     {
         $this->transmission = $transmission;
 
