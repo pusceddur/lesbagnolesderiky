@@ -9,6 +9,7 @@ use Doctrine\DBAL\Types\Types;
 use App\Enum\Fuel;
 use App\Enum\Transmission;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: CarRepository::class)]
 class Car
@@ -19,41 +20,66 @@ class Car
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(normalizer: 'trim')]
+    #[Assert\Length(max: 255)]
     private ?string $brand = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(normalizer: 'trim')]
+    #[Assert\Length(max: 255)]
     private ?string $model = null;
 
     #[ORM\Column]
+    #[Assert\NotNull]
+    #[Assert\PositiveOrZero]
     private ?int $kilometers = null;
 
     #[ORM\Column]
+    #[Assert\NotNull]
+    #[Assert\Positive]
     private ?int $price = null;
 
     #[ORM\Column]
+    #[Assert\NotNull]
+    #[Assert\Range(min: 1, max: 20)]
     private ?int $owners = null;
 
+    /** In cm³; 0 for electric cars. */
     #[ORM\Column]
+    #[Assert\NotNull]
+    #[Assert\PositiveOrZero]
     private ?int $engineSize = null;
 
     #[ORM\Column]
+    #[Assert\NotNull]
+    #[Assert\Positive]
     private ?int $power = null;
 
     #[ORM\Column(length: 30, enumType: Fuel::class)]
+    #[Assert\NotNull]
     private ?Fuel $fuel = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[Assert\NotNull]
+    #[Assert\LessThanOrEqual('today')]
     private ?\DateTime $registrationDate = null;
 
     #[ORM\Column(length: 30, enumType: Transmission::class)]
+    #[Assert\NotNull]
     private ?Transmission $transmission = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(normalizer: 'trim')]
     private ?string $description = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(normalizer: 'trim')]
     private ?string $options = null;
 
+    /**
+     * No NotBlank here: the form is validated before the controller uploads the file
+     * and sets this path. The upload itself is required on the form's "cover" field.
+     */
     #[ORM\Column(length: 255)]
     private ?string $coverImage = null;
 

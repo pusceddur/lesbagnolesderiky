@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Garage Riky{% endblock %}
+
+{% block body %}
+    <div class="car-form login-form">
+
+        <h1>Connexion</h1>
+
+        {% if app.user %}
+            <p class="flash">
+                Vous êtes connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>.
+                <a href="{{ path('app_car_new') }}">Ajouter une voiture</a> ·
+                <a href="{{ logout_path() }}">Se déconnecter</a>
+            </p>
+        {% else %}
+            <p>Espace réservé à l'équipe du garage.</p>
+
+            {# No Symfony Form here: the firewall reads _username, _password and _csrf_token
+               from the POST itself (form_login in security.yaml). #}
+            <form method="post" action="{{ path('app_login') }}">
+                {% if error %}
+                    {# messageKey is English ("Invalid credentials."), translated with the security domain #}
+                    <ul><li>{{ error.messageKey|trans(error.messageData, 'security') }}</li></ul>
+                {% endif %}
+
+                <fieldset class="car-form__group">
+                    <label for="username">Email</label>
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
+
+                    <label for="password">Mot de passe</label>
+                    <input type="password" name="_password" id="password" autocomplete="current-password" required>
+
+                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+                </fieldset>
+
+                <div class="car-form__actions">
+                    <button type="submit">Se connecter</button>
+                </div>
+            </form>
+        {% endif %}
+
+    </div>
+{% endblock %}

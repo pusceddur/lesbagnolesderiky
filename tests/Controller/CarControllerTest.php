@@ -39,6 +39,7 @@ final class CarControllerTest extends WebTestCase
         self::assertSelectorTextContains('.car-specs', '1 199 cm³');
         self::assertSelectorTextContains('.car-options', 'Caméra de recul');
         self::assertSelectorCount(2, '.car-gallery__thumb');
+        self::assertSelectorTextSame('.navbar__links a[aria-current="page"]', 'Voitures');
     }
 
     public function testShowElectricCarHasNoEngineSize(): void

@@ -30,16 +30,32 @@
                         <a href="{{ path('app_home') }}" {% if route == 'app_home' %}aria-current="page"{% endif %}>Accueil</a>
                     </li>
                     <li>
-                        <a href="{{ path('app_car') }}" {% if route starts with 'app_car' %}aria-current="page"{% endif %}>Voitures</a>
+                        <a href="{{ path('app_car') }}" {% if route in ['app_car', 'app_car_show'] %}aria-current="page"{% endif %}>Voitures</a>
                     </li>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li>
+                            <a href="{{ path('app_car_new') }}" {% if route == 'app_car_new' %}aria-current="page"{% endif %}>Ajouter une voiture</a>
+                        </li>
+                    {% endif %}
                     <li>
-                        <a href="{{ path('app_connexion') }}" {% if route == 'app_connexion' %}aria-current="page"{% endif %}>Connexion</a>
+                        {% if app.user %}
+                            <a href="{{ logout_path() }}">Déconnexion</a>
+                        {% else %}
+                            <a href="{{ path('app_login') }}" {% if route == 'app_login' %}aria-current="page"{% endif %}>Connexion</a>
+                        {% endif %}
                     </li>
                 </ul>
             </nav>
         </header>
 
         <main class="site-main">
+            {# One-shot messages set by $this->addFlash() in controllers, removed once displayed #}
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="flash flash--{{ type }}" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
+
             {% block body %}{% endblock %}
         </main>
 
