@@ -14,18 +14,17 @@ final class Version20261201103953 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'No-op: duplicate of the car_image foreign key already created by Version20261201103637';
     }
 
     public function up(Schema $schema): void
     {
-        // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE car_image ADD CONSTRAINT FK_1A968188C3C6F69F FOREIGN KEY (car_id) REFERENCES car (id)');
+        // FK_1A968188C3C6F69F is already created by Version20261201103637: nothing to do.
+        // Kept (empty) because databases created before this fix have it recorded as executed.
     }
 
     public function down(Schema $schema): void
     {
-        // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE car_image DROP FOREIGN KEY FK_1A968188C3C6F69F');
+        // Nothing: Version20261201103637::down() drops the FK.
     }
 }
