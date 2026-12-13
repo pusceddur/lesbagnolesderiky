@@ -1,11 +1,11 @@
 
 {% extends 'base.html.twig' %}
 
-{% block title %}Voitures - Garage Riky{% endblock %}
+{% block title %}Vente - Garage Riky{% endblock %}
 
 {% block body %}
 
-    <h1>Notre showroom</h1>
+    <h1>Vente : notre showroom</h1>
     <p>Découvrez notre sélection de véhicules.</p>
 
     {{ form_start(form, {attr: {class: 'car-filters'}}) }}
@@ -32,26 +32,7 @@
 
         {% for car in cars %}
 
-            <article class="car-card">
-
-                <img
-                    src="{{ asset('uploads/cars/' ~ car.coverImage) }}"
-                    alt="{{ car.brand }} {{ car.model }}"
-                >
-
-                <h2>{{ car.brand }} {{ car.model }}</h2>
-
-                <p>{{ car.registrationDate|date('Y') }} · {{ car.fuel.label }} · {{ car.transmission.label }}</p>
-
-                <p>Kilométrage : {{ car.kilometers|number_format(0, ',', ' ') }} km</p>
-
-                <p>Prix : {{ car.price|number_format(0, ',', ' ') }} €</p>
-
-                <a href="{{ path('app_car_show', {'id': car.id}) }}">
-                    Voir le véhicule
-                </a>
-
-            </article>
+            {{ include('car/_card.html.twig') }}
 
         {% else %}
 

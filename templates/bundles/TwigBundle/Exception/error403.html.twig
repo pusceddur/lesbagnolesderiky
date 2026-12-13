@@ -1,0 +1,8 @@
+{# Logged in, but without ROLE_ADMIN (anonymous visitors are sent to the login page instead). Preview in dev: /_error/403 #}
+{% extends 'bundles/TwigBundle/Exception/error.html.twig' %}
+
+{% block error_heading %}Accès refusé{% endblock %}
+
+{% block error_message %}
+    <p>Cette page est réservée à l'équipe du garage.</p>
+{% endblock %}

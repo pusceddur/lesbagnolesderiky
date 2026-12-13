@@ -1,0 +1,8 @@
+{# Unknown URL, or a car that does not exist (any more): /voitures/999999. Preview in dev: /_error/404 #}
+{% extends 'bundles/TwigBundle/Exception/error.html.twig' %}
+
+{% block error_heading %}Page introuvable{% endblock %}
+
+{% block error_message %}
+    <p>La page que vous cherchez n'existe pas ou plus : le véhicule a peut-être déjà trouvé preneur.</p>
+{% endblock %}

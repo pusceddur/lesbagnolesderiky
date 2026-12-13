@@ -14,7 +14,7 @@ final class NavigationTest extends WebTestCase
     public static function publicPages(): iterable
     {
         yield 'home' => ['/', 'Accueil'];
-        yield 'cars' => ['/voitures', 'Voitures'];
+        yield 'cars' => ['/voitures', 'Vente'];
         yield 'login' => ['/connexion', 'Connexion'];
     }
 
@@ -25,7 +25,7 @@ final class NavigationTest extends WebTestCase
         $crawler = $client->request('GET', $url);
 
         self::assertResponseIsSuccessful();
-        self::assertSame(['Accueil', 'Voitures', 'Connexion'], $crawler->filter('.navbar__links a')->each(static fn ($a) => $a->text()));
+        self::assertSame(['Accueil', 'Vente', 'Connexion'], $crawler->filter('.navbar__links a')->each(static fn ($a) => $a->text()));
         self::assertSelectorTextSame('.navbar__links a[aria-current="page"]', $activeLabel);
     }
 
@@ -34,7 +34,7 @@ final class NavigationTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/');
 
-        foreach (['Voitures' => 'app_car', 'Connexion' => 'app_login', 'Accueil' => 'app_home'] as $label => $route) {
+        foreach (['Vente' => 'app_car', 'Connexion' => 'app_login', 'Accueil' => 'app_home'] as $label => $route) {
             $crawler = $client->click($crawler->filter('.navbar__links')->selectLink($label)->link());
             self::assertResponseIsSuccessful();
             self::assertRouteSame($route);
@@ -49,7 +49,7 @@ final class NavigationTest extends WebTestCase
 
         $crawler = $client->request('GET', '/voitures/ajouter');
 
-        self::assertSame(['Accueil', 'Voitures', 'Ajouter une voiture', 'Déconnexion'], $crawler->filter('.navbar__links a')->each(static fn ($a) => $a->text()));
+        self::assertSame(['Accueil', 'Vente', 'Ajouter une voiture', 'Déconnexion'], $crawler->filter('.navbar__links a')->each(static fn ($a) => $a->text()));
         self::assertSelectorTextSame('.navbar__links a[aria-current="page"]', 'Ajouter une voiture');
     }
 }

@@ -1,0 +1,22 @@
+{# One car in a grid (showroom, home page "derniers arrivages"). Variable: car #}
+<article class="car-card">
+
+    <img
+        src="{{ asset('uploads/cars/' ~ car.coverImage) }}"
+        alt="{{ car.brand }} {{ car.model }}"
+        loading="lazy"
+    >
+
+    <h2>{{ car.brand }} {{ car.model }}</h2>
+
+    <p>{{ car.registrationDate|date('Y') }} · {{ car.fuel.label }} · {{ car.transmission.label }}</p>
+
+    <p>Kilométrage : {{ car.kilometers|number_format(0, ',', ' ') }} km</p>
+
+    <p>Prix : {{ car.price|number_format(0, ',', ' ') }} €</p>
+
+    <a href="{{ path('app_car_show', {'id': car.id}) }}">
+        Voir le véhicule
+    </a>
+
+</article>

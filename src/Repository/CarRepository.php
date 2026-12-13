@@ -54,6 +54,20 @@ class CarRepository extends ServiceEntityRepository
     }
 
     /**
+     * The cars most recently added to the showroom (highest id first), for the home page.
+     *
+     * @return Car[]
+     */
+    public function findLatest(int $limit = 3): array
+    {
+        return $this->createQueryBuilder('c')
+            ->orderBy('c.id', 'DESC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * @return string[] distinct brands, alphabetical
      */
     public function findBrands(): array

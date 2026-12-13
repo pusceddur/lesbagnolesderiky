@@ -37,6 +37,151 @@ body {
     border-radius: 5px;
 }
 
+/* ---------- Home page ---------- */
+
+.home-hero {
+    margin: 25px 0;
+    padding: 50px 30px;
+    background: #222;
+    color: #EAE2B7;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.home-hero h1 {
+    margin: 0 0 10px;
+    font-size: 2.2rem;
+}
+
+.home-hero__tagline {
+    margin: 0 0 25px;
+    font-size: 1.15rem;
+}
+
+.home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #EAE2B7;
+    color: #222;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.button--light {
+    background: transparent;
+    color: #EAE2B7;
+    border: 2px solid #EAE2B7;
+}
+
+.home-section {
+    margin: 0 0 25px;
+    padding: 20px 25px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.home-section h2 {
+    margin-top: 0;
+}
+
+.home-section a {
+    color: #222;
+}
+
+.home-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-services li {
+    padding: 15px;
+    background: #EAE2B7;
+    border-radius: 8px;
+}
+
+.home-services h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+}
+
+.home-services p {
+    margin: 0;
+}
+
+.home-latest {
+    padding: 0;
+}
+
+.home-section .car-card a {
+    color: white;
+}
+
+.home-contact__columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.home-contact h3 {
+    margin-top: 0;
+}
+
+.home-contact address {
+    font-style: normal;
+    line-height: 1.6;
+}
+
+.home-hours th {
+    padding: 4px 15px 4px 0;
+    text-align: left;
+}
+
+/* ---------- Error pages (templates/bundles/TwigBundle/Exception) ---------- */
+
+.error-page {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.error-page__code {
+    margin: 0;
+    font-size: 4rem;
+    font-weight: bold;
+    color: #222;
+    line-height: 1;
+}
+
+.error-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.button--outline {
+    background: transparent;
+    border: 2px solid #222;
+}
+
 /* ---------- Car detail ---------- */
 
 .car-detail {

@@ -3,6 +3,91 @@
 {% block title %}Accueil - Garage Riky{% endblock %}
 
 {% block body %}
-    <h1>Bienvenue chez Garage Riky</h1>
-    <p>Votre garage automobile de confiance.</p>
+
+    <section class="home-hero">
+        <h1>Bienvenue chez Garage Riky</h1>
+        <p class="home-hero__tagline">Des véhicules d'occasion contrôlés, garantis et au juste prix.</p>
+        <div class="home-hero__actions">
+            <a class="button" href="{{ path('app_car') }}">Voir nos véhicules</a>
+            <a class="button button--light" href="#contact">Nous contacter</a>
+        </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="about-title">
+        <h2 id="about-title">Qui sommes-nous ?</h2>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor,
+            dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas
+            ligula massa, varius a, semper congue, euismod non, mi.
+        </p>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor,
+            dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas
+            ligula massa, varius a, semper congue, euismod non, mi.
+        </p>
+    </section>
+
+    <section class="home-section" aria-labelledby="services-title">
+        <h2 id="services-title">Nos services</h2>
+        <ul class="home-services">
+            <li>
+                <h3>Vente de véhicules d'occasion</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique.</p>
+            </li>
+            <li>
+                <h3>Entretien et réparation</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique.</p>
+            </li>
+            <li>
+                <h3>Reprise de votre véhicule</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique.</p>
+            </li>
+            <li>
+                <h3>Garantie 12 mois</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique.</p>
+            </li>
+        </ul>
+    </section>
+
+    <section class="home-section" aria-labelledby="latest-title">
+        <h2 id="latest-title">Derniers arrivages</h2>
+
+        {% if latest_cars is empty %}
+            <p>De nouveaux véhicules arrivent bientôt : revenez nous voir !</p>
+        {% else %}
+            <div class="cars-container home-latest">
+                {% for car in latest_cars %}
+                    {{ include('car/_card.html.twig') }}
+                {% endfor %}
+            </div>
+            <p><a href="{{ path('app_car') }}">Voir tous nos véhicules &rarr;</a></p>
+        {% endif %}
+    </section>
+
+    <section class="home-section home-contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Horaires et contact</h2>
+
+        <div class="home-contact__columns">
+            <div>
+                <h3>Horaires</h3>
+                <table class="home-hours">
+                    <tbody>
+                        <tr><th scope="row">Lundi – Vendredi</th><td>8h30 – 12h00 · 13h30 – 18h30</td></tr>
+                        <tr><th scope="row">Samedi</th><td>9h00 – 12h00</td></tr>
+                        <tr><th scope="row">Dimanche</th><td>Fermé</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <address>
+                <h3>Nous trouver</h3>
+                Garage Riky<br>
+                Rue du Village 50,<br>
+                7850 Enghien, Belgique<br>
+                Tél. : <a href="tel:+32123456789">01 23 45 67 89</a><br>
+                Email : <a href="mailto:contact@riccardopusceddu.be">contact@riccardopusceddu.be</a>
+            </address>
+        </div>
+    </section>
+
 {% endblock %}

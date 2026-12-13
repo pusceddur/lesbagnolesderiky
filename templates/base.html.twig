@@ -30,7 +30,7 @@
                         <a href="{{ path('app_home') }}" {% if route == 'app_home' %}aria-current="page"{% endif %}>Accueil</a>
                     </li>
                     <li>
-                        <a href="{{ path('app_car') }}" {% if route in ['app_car', 'app_car_show'] %}aria-current="page"{% endif %}>Voitures</a>
+                        <a href="{{ path('app_car') }}" {% if route in ['app_car', 'app_car_show', 'app_car_edit'] %}aria-current="page"{% endif %}>Vente</a>
                     </li>
                     {% if is_granted('ROLE_ADMIN') %}
                         <li>

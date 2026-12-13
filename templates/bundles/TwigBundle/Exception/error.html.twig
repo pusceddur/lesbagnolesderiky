@@ -1,0 +1,31 @@
+{#
+    Error page for every status code without its own template (500, 405…), shown in prod
+    (APP_DEBUG=0). In dev, preview it at /_error/500.
+    Variables from Symfony: status_code, status_text. The exception itself is never shown:
+    its details are for the logs, not for visitors.
+    error404/error403.html.twig extend this template and override the two blocks below.
+#}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ block('error_heading') }} - Garage Riky{% endblock %}
+
+{% block body %}
+    <section class="error-page">
+        <p class="error-page__code">{{ status_code }}</p>
+
+        <h1>{% block error_heading %}{{ status_code >= 500 ? 'Une erreur est survenue' : 'Erreur ' ~ status_code }}{% endblock %}</h1>
+
+        {% block error_message %}
+            {% if status_code >= 500 %}
+                <p>Un problème technique nous empêche d'afficher cette page. L'erreur a été enregistrée : réessayez dans quelques instants.</p>
+            {% else %}
+                <p>La demande n'a pas pu aboutir ({{ status_text }}).</p>
+            {% endif %}
+        {% endblock %}
+
+        <div class="error-page__actions">
+            <a class="button" href="{{ path('app_home') }}">Retour à l'accueil</a>
+            <a class="button button--outline" href="{{ path('app_car') }}">Voir nos véhicules</a>
+        </div>
+    </section>
+{% endblock %}
